@@ -6,6 +6,10 @@ MDCF-Net estimates soil heavy metal concentrations at sampling locations or acro
 
 ## Model
 
+![MDCF-Net combines raster patch and tabular features, then fuses the environmental prediction with an SSNI estimate to predict soil Cd concentration.](assets/mdcf-net-architecture.png)
+
+*MDCF-Net architecture for soil Cd prediction, from [Ye et al. (2027), Fig. 2](https://doi.org/10.1016/j.jhazmat.2026.144602).*
+
 The environmental network uses two inputs at each location.
 
 | Input | Default encoder |
