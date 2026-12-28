@@ -1,0 +1,94 @@
+# MDCF-Net configuration
+# Relative paths are resolved from the directory containing this file.
+
+[paths]
+samples = ""        # Training points in UTF-8 CSV, Shapefile, GeoJSON or single-layer GeoPackage format
+rasters = ""        # Directory containing single-band GeoTIFF predictors
+queries = ""        # Required for predict. A target column enables evaluation.
+model = ""          # Default outputs/mdcfnet.pt, with metrics and out-of-fold predictions alongside it
+predictions = ""    # Default outputs/predictions.csv
+
+[fields]
+target = ""         # Column containing nonnegative concentrations, e.g. Pb_mgkg
+id = ""             # Optional unique, nonempty ID in both point files
+x = ""              # CSV easting or longitude. Vector files use point geometry.
+y = ""              # CSV northing or latitude
+csv_crs = ""        # Coordinate reference system of the CSV, e.g. EPSG:4326
+extra = []          # Additional numeric attributes available at training and prediction time
+
+[features]
+files = []          # Ordered filenames, or [] to discover all .tif and .tiff files in the directory
+categorical = []    # Categorical layers supply one-hot encoded center values. Keep a continuous layer.
+reference = ""      # Reference grid filename. Defaults to the first continuous raster.
+patch_size = 7      # Odd side length in pixels, at least 3
+distance_crs = ""   # Optional projected CRS in meters. Otherwise use the point CRS or estimate a local UTM zone.
+
+[training]
+# Validation splits and network initializations
+folds = 5
+repeats = 1
+cv_seed = 42        # First split seed, incremented once per repeat
+nested = false      # Enable to estimate fusion weights within each outer training fold.
+inner_folds = 2     # Used only for nested validation
+model_seeds = [42]  # Network initializations per outer fold
+inner_model_seeds = []  # An empty list reuses model_seeds.
+
+# Both point and raster prediction use the same saved ensemble.
+final_strategy = "full"   # "full" refits on all samples. "folds" retains every outer model.
+final_model_seeds = [42]  # Used only for "full", e.g. [42, 44, 46]
+
+neighbors = 5       # Number of SSNI donors
+power = 2.0         # Inverse-distance exponent
+epochs = 66
+batch_size = 128
+device = "auto"     # auto, cpu, cuda or a device such as cuda:0
+threads = 4
+
+# Optional settings. Uncomment individual keys to override the defaults.
+
+# A positive block size in meters keeps each square block in a single fold.
+# block_size_m = 2000.0
+
+# SSNI search. Multiple candidate pairs require nested validation.
+# neighbor_grid = [3, 5, 7, 9]
+# power_grid = [1.0, 1.5, 2.0, 3.0]
+
+# AdamW, learning rate schedule and data augmentation
+# lr = 0.0005
+# weight_decay = 0.0015
+# grad_clip_norm = 0.8
+# scheduler = "cosine"     # Default "constant". Use "cosine" for learning rate decay.
+# warmup_epochs = 8        # For cosine scheduling, use fewer warmup epochs than total epochs.
+# min_lr = 0.000001
+# patch_noise_std = 0.085  # Noise on standardized inputs. Both noise levels default to zero.
+# tabular_noise_std = 0.048
+# ema_decay = 0.998        # Exponential moving average of model parameters. Zero disables averaging.
+# spatial_aug = true       # Random flips and rotations of raster patches
+
+# Regression loss. The default is "huber". Alternatives are "mse" and "dual_domain".
+# loss = "dual_domain"
+# huber_delta = 0.32
+# raw_loss_weight = 0.15   # Weight of the original-scale error in dual_domain
+# raw_clip = 0.0           # Optional prediction cap for this loss term only. Zero disables clipping.
+# Each row specifies a concentration threshold, transition width and extra weight.
+# Choose thresholds and widths in the units of the training target.
+# raw_tail_weights = [[3.0, 0.75, 0.35], [10.0, 1.5, 0.35]]
+
+# Network defaults. These switches configure modules within the two branches and fusion head.
+# patch_hidden = 96
+# tab_hidden = 96           # Use a multiple of 4 with the FT-Transformer.
+# fusion_hidden = 192
+# dropout = 0.38
+# use_multiscale_context = true
+# use_cbam = true
+# use_coord_att = true
+# use_ft_transformer_tab = true
+# use_swiglu_fusion = true
+
+[mapping]
+output = ""         # Default outputs/prediction.tif. Keep output files outside the predictor directory.
+png = true          # Save a PNG preview next to the GeoTIFF.
+unit = ""           # Color bar label only, e.g. mg/kg. No unit conversion is applied.
+mask = ""           # Optional single-band raster. Only positive, valid cells are mapped.
+extra_rasters = []  # One continuous raster per attribute, in the same order as fields.extra
+tile_size = 128     # Tile side length in pixels, from 1 to 1024

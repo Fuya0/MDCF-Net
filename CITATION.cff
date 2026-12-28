@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+type: software
+title: "MDCF-Net"
+message: "If you use MDCF-Net in your research, please cite the article below."
+authors:
+  - family-names: "Ye"
+    given-names: "Bohan"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Regional mapping of soil Cd and associated risk assessment using multidimensional spatial context fusion network"
+  authors:
+    - family-names: "Ye"
+      given-names: "Bohan"
+    - family-names: "Lu"
+      given-names: "Rui"
+    - family-names: "Chen"
+      given-names: "Zhongxing"
+    - family-names: "Lou"
+      given-names: "Zihang"
+    - family-names: "Zhou"
+      given-names: "Lianqing"
+    - family-names: "Chen"
+      given-names: "Songchao"
+    - family-names: "Shi"
+      given-names: "Zhou"
+  journal: "Journal of Hazardous Materials"
+  year: 2027
+  volume: 521
+  start: 144602
+  doi: "10.1016/j.jhazmat.2026.144602"
+  url: "https://www.sciencedirect.com/science/article/pii/S0304389426035831"

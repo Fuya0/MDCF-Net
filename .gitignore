@@ -1,0 +1,35 @@
+# Local data and run products
+/data/
+/covariate_250m/
+/outputs/
+/results/
+/.cache/
+/*.local.toml
+*.pt
+*.pth
+*.ckpt
+*.tif
+*.tiff
+*.tif.aux.xml
+*.csv
+*.gpkg
+*.geojson
+*.shp
+*.shx
+*.prj
+*.cpg
+*.dbf
+
+# Python environments and editor files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
